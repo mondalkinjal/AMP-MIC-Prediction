@@ -118,10 +118,10 @@ def main():
 
     if args.sign == "plain":
         x, y = -y_true, -y_pred
-        axis_label = "%s  $\\log_{10}$(MIC / µM)"
+        axis_label = "%s  $\\log_{10}$(MIC in µmol/L)"
     else:
         x, y = y_true, y_pred
-        axis_label = "%s  $-\\log_{10}$(MIC / µM)"
+        axis_label = "%s  $-\\log_{10}$(MIC in µmol/L)"
 
     plt.rcParams.update({
         "font.family": "sans-serif",
@@ -155,7 +155,7 @@ def main():
         sd = replicate_sd(np.asarray(d["sequence"]).astype(str), y_true,
                           args.measurements)
         has = (sd > 0) & (np.abs(resid) > args.xerr_min_resid)
-        ax.errorbar(x[has], y[has], xerr=sd[has], fmt="none", ecolor="#bc4c00",
+        ax.errorbar(x[has], y[has], xerr=sd[has], fmt="none", ecolor="#d62629",
                     elinewidth=1.2, capsize=3, capthick=1.0, zorder=5)
         far = np.abs(resid) > args.xerr_min_resid
         assert int(has.sum()) == 7 and int(far.sum()) == 46
@@ -178,7 +178,7 @@ def main():
                edgecolor=c["surface"], alpha=0.72, zorder=3, rasterized=True)
 
     if args.xerr:
-        ax.scatter(x[has], y[has], s=23, color="#bc4c00", edgecolor="white",
+        ax.scatter(x[has], y[has], s=23, color="#d62629", edgecolor="white",
                    linewidths=0.5, zorder=6)
 
 
@@ -196,7 +196,7 @@ def main():
         ticks = um_ticks(lo, hi)
         sec.xaxis.set_major_locator(FixedLocator(ticks))
         sec.set_xticklabels([f"{10.0 ** (sgn * v):g}" for v in ticks])
-        sec.set_xlabel("Measured MIC (µM)", color=c["ink2"], labelpad=4)
+        sec.set_xlabel("Measured MIC (µmol/L)", color=c["ink2"], labelpad=4)
         sec.tick_params(colors=c["ink2"], labelcolor=c["ink3"], labelsize=7)
         sec.spines["top"].set_color(c["rule"])
 

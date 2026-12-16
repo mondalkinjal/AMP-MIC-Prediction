@@ -1,8 +1,25 @@
-# Antimicrobial peptide MIC prediction
+# AMP MIC prediction
 
-1. **Build the dataset.** Install `requirements-data.txt`, then run `fetch_sources.py`, `build_dataset.py`, and `validate.py` in order. The filenames `Ecoli_MIC_uncensored.csv` and `Ecoli_MIC_censored.csv` correspond to **Censored** and **Uncensored** in the paper, respectively. [Data pipeline](dataset_analysis/database_scraping/mic_pipeline)
-2. **Train MIC predictors.** Download the encoders, run the frozen and fine-tuned baselines, then run the Rank-N-Contrast sweep. [Baselines](dataset_analysis/database_scraping/mic_sweeps/encoder_baselines) · [Contrastive training](dataset_analysis/database_scraping/mic_sweeps/rnc_multi)
-3. **Train sparse autoencoders and fit surrogates.** Cache the selected ESM-C 300M embeddings, train the JumpReLU SAE grid, then fit the motif and physicochemical surrogates. [Run instructions](dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/REPRODUCE_STAGE3.md)
-4. **Generate tables and figures.** [Analysis scripts](dataset_analysis/database_scraping/mic_sweeps/paper_analysis)
+Code for dataset preparation, MIC prediction, and SAE interpretation. Run each step from its script directory under `dataset_analysis/database_scraping`. Adapt Zaratan paths, SLURM settings, and Conda environments (`regression_updated` and `ESMC_BioHub`) to your system. SAE training uses SAE Lens 6.39.0.
 
-Adjust the SLURM paths and Conda environments for your cluster before submitting training jobs.
+1. **Data** (`mic_pipeline`). Install `requirements-data.txt`, then run `fetch_sources.py`, `build_dataset.py`, and `validate.py`. The historical `Ecoli_MIC_censored.csv` retains all observations and is called **Uncensored** in the paper.
+2. **MIC models** (`mic_sweeps`). In `encoder_baselines`, run `download_encoders.py`, then submit `run_baselines_v2.sh` and `run_e2e_all.sh`. In `rnc_multi`, submit `run_rnc_sweep.sh`. The selected encoder is BioHub ESM-C 300M (MLM weight 0.1, temperature 1.0, learning rate 0.0001).
+3. **SAEs and surrogates** (`mic_sweeps/biohub300_sae`). Run these commands from this directory in order.
+
+```bash
+a=archive_superseded_code
+mkdir -p logs
+sbatch --wait "$a/00_cache_activations.sh"
+n=$(python3 "$a/make_hp_grid.py" --stage 3)
+sbatch --wait --array="1-${n}%6" \
+  --export=ALL,GRID=hp_sweep/configs_stage3.tsv,STAGE=stage3,STEPS=300000 \
+  "$a/run_hp_sweep.sh"
+python3 hp_report.py --stages stage3 --out-prefix hp_sweep/hp_sweep_results_stage3
+python3 make_surrogate_grid.py
+sbatch --wait --array=1-104 run_stage3_surrogate.sh
+sbatch --wait --array=105-144 --mem=340000 -t 24:00:00 run_stage3_surrogate.sh
+python3 stage3_score_report.py
+bash submit_post_sweep.sh
+```
+
+After the SAE jobs finish, run `cluster_gated_features.sh`, `make_table4_groups.sh`, and `make_feature_tables_minimal.py` for the feature tables. Use `paper_analysis` for the PCA figure and supplementary table, and `plot_parity_review.py --xerr` for the parity figure.

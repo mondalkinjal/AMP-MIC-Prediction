@@ -12,8 +12,7 @@ import os
 
 SRC = ("/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/"
        "database_scraping/mic_sweeps/biohub300_sae/minimal_feature_tables")
-OUT = ("/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/"
-       "6a5cbb1a977a50630fb2f2f0/SI_Table_S1_gated_features.csv")
+OUT = "SI_Table_S1_gated_features.csv"
 GATE = 0.30
 
 rows = []

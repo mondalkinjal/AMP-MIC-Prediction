@@ -57,7 +57,7 @@ for ax, X, title in zip(axes, (before, after),
     ax.set(xlabel=f"PC1 ({pct[0]:.1f}%)", ylabel=f"PC2 ({pct[1]:.1f}%)", title=title)
     ax.margins(0.07)
     ax.spines[["top", "right"]].set_visible(False)
-fig.colorbar(dots, ax=axes, label="MIC (µM)", shrink=0.9, pad=0.02)
+fig.colorbar(dots, ax=axes, label="MIC (µmol/L)", shrink=0.9, pad=0.02)
 
 for ext in ("png", "pdf"):
     fig.savefig(OUT / f"pca_two_panel.{ext}", dpi=300, bbox_inches="tight")
