@@ -1,0 +1,27 @@
+# Encoder arms for the frozen-probe baselines. Read by BOTH preflight.py and
+# run_baselines_v2.sh, so the two cannot drift out of lockstep — adding an arm
+# here is the only edit needed.
+#
+# arm              conda env            init path (relative paths resolve against this dir)
+#
+# env matters: native transformers ESM-C (model_type=esmc) exists in 4.57.6 but
+# NOT in 5.3, so the biohub arms cannot run in regression_updated.
+#
+# esm2_650m_bh is the bridge control: the same ESM2-650M weights as esm2_650m,
+# run in the other env, so the cross-env offset is measured rather than assumed.
+# ESM2 is the only family native to BOTH transformers versions, which is why the
+# bridge is not ESM++ — ESMplusplus_large/config.json declares
+# tokenizer_class=EsmSequenceTokenizer with no AutoTokenizer entry in its
+# auto_map, and 4.57.6 raises on that name where 5.3 quietly falls back to
+# tokenizer.json. Patching that directory is not an option: the published e2e
+# ablation numbers depend on it being unchanged.
+#
+esm2_8m		regression_updated	models/esm2_t6_8M
+esm2_35m	regression_updated	models/esm2_t12_35M
+esm2_150m	regression_updated	models/esm2_t30_150M
+esm2_650m	regression_updated	models/esm2_t33_650M
+esmc_300m	regression_updated	models/esmplusplus_small
+esmc_600m	regression_updated	/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/regression_gdl/esm-AxP-GDL/models/esmc_contrastive/ESMplusplus_large
+esmc_biohub_300m	ESMC_BioHub	models/esmc_biohub_300m
+esmc_biohub_600m	ESMC_BioHub	models/esmc_biohub_600m
+esm2_650m_bh	ESMC_BioHub	models/esm2_t33_650M
