@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64000
 #SBATCH --partition=standard
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/02_analyse_sae_%j.out
+#SBATCH --output=logs/02_analyse_sae_%j.out
 #
 # Stage 2/7 -- encode every sequence through the selected SAE, print activation
 # statistics, and dump every alive feature as per-feature txt files split
@@ -27,7 +27,7 @@
 # are grepped out of here.
 
 set -o pipefail
-source /scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/env.sh regression
+source "${SLURM_SUBMIT_DIR:-$PWD}/env.sh" regression
 set -u
 
 mkdir -p "$FEATSEQ_DIR"

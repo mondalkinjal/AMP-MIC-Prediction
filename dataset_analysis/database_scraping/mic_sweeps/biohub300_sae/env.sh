@@ -20,14 +20,14 @@
 # encoder again. The encoder is frozen and in eval() throughout, so caching is
 # exact, not an approximation.
 
-PROJ="/scratch/zt1/project/energybio/user/kinjal14"
-export ESMC_DIR="${PROJ}/AMP_Discovery/regression_gdl/esm-AxP-GDL/models/esmc_contrastive"
-export SWEEP_DIR="${PROJ}/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps"
-export SAE_DIR="${SWEEP_DIR}/biohub300_sae"
+export SAE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export SWEEP_DIR="$(dirname -- "$SAE_DIR")"
+repo_root="$(cd -- "$SAE_DIR/../../../.." && pwd)"
+export ESMC_DIR="${ESMC_DIR:-$repo_root/regression_gdl/esm-AxP-GDL/models/esmc_contrastive}"
 
 export SAE_MODEL_PATH="${SWEEP_DIR}/rnc_multi/runs/esmc_biohub_300m/mlm0.1_t1.0_lr0.0001/best_checkpoint"
-export SAE_DATASET="${PROJ}/AMP_Discovery/dataset_analysis/database_scraping/mic_pipeline/out/Ecoli_MIC_censored.csv"
-export MIC_SCALER="${PROJ}/AMP_Discovery/dataset_analysis/database_scraping/mic_pipeline/out/scaler_Ecoli_MIC_censored.pkl"
+export SAE_DATASET="${SWEEP_DIR}/../mic_pipeline/out/Ecoli_MIC_censored.csv"
+export MIC_SCALER="${SWEEP_DIR}/../mic_pipeline/out/scaler_Ecoli_MIC_censored.pkl"
 
 # Stage 0 output: CLS activations for all 10,415 sequences, CSV row order.
 export ACT_CACHE="${SAE_DIR}/activations/cls_activations_biohub300.npz"
@@ -47,10 +47,15 @@ export COMBINED_DIR="${SAE_DIR}/combined_explanation_outputs"
 
 # Pick the env by argument: `source env.sh biohub` for stage 0, plain source
 # (or `source env.sh regression`) for everything else.
-source "${PROJ}/miniforge3/etc/profile.d/conda.sh"
+conda_sh="${CONDA_SH:-${CONDA_EXE%/bin/conda}/etc/profile.d/conda.sh}"
+if [[ ! -r "$conda_sh" ]]; then
+    echo "Set CONDA_SH to your Conda installation's etc/profile.d/conda.sh" >&2
+    return 1
+fi
+source "$conda_sh" || return 1
 case "${1:-regression}" in
-    biohub)     conda activate ESMC_BioHub ;;
-    regression) conda activate regression_updated ;;
+    biohub)     conda activate ESMC_BioHub || return 1 ;;
+    regression) conda activate regression_updated || return 1 ;;
     *) echo "env.sh: unknown env '${1}' (want biohub|regression)" >&2 ;;
 esac
 

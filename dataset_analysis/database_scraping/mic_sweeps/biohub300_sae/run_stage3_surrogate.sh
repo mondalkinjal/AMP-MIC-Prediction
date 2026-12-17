@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=120000
 #SBATCH --partition=standard
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/s3surr_%A_%a.out
+#SBATCH --output=logs/s3surr_%A_%a.out
 #
 # Stage 4 over the WHOLE stage-3 grid -- surrogate models fitted to every alive
 # feature of all 144 configs, so the downstream fidelity numbers exist for the
@@ -58,10 +58,10 @@ set -o pipefail
 #            is transient, so a second read a few seconds later usually works.
 sleep $(( (SLURM_ARRAY_TASK_ID * 7) % 120 ))
 
-ENV_SH=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/env.sh
+ENV_SH="${SLURM_SUBMIT_DIR:-$PWD}/env.sh"
+[[ -r "$ENV_SH" ]] || { echo "Submit this job from biohub300_sae/ (env.sh missing)" >&2; exit 1; }
 for attempt in 1 2 3 4 5 6; do
-    source "$ENV_SH" regression
-    if python3 -c "import pandas, numpy, sklearn" 2>/dev/null; then
+    if source "$ENV_SH" regression && python3 -c "import pandas, numpy, sklearn" 2>/dev/null; then
         [ "$attempt" -gt 1 ] && echo "env ready after ${attempt} attempts"
         break
     fi

@@ -4,7 +4,7 @@
 #SBATCH -t 04:00:00
 #SBATCH -n 1
 #SBATCH --mem=96000
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/03_prepare_features_%j.out
+#SBATCH --output=logs/03_prepare_features_%j.out
 #
 # Stage 3/4 -- fold the per-feature txt files into the three CSVs the surrogate
 # pipeline consumes, min-max normalising each feature's activations against its
@@ -14,7 +14,7 @@
 # directly rather than through a wrapper. CPU only.
 
 set -uo pipefail
-source /scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/env.sh regression
+source "${SLURM_SUBMIT_DIR:-$PWD}/env.sh" regression
 
 cd "$ESMC_DIR"
 mkdir -p "$ACT_DIR"

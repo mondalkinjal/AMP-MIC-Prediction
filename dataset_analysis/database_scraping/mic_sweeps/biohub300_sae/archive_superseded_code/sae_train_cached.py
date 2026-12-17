@@ -69,8 +69,7 @@ from dataclasses import asdict, dataclass, field
 import numpy as np
 import torch
 
-ESMC_DIR = ('/home/kinjal14/scratch.energybio/AMP_Discovery/regression_gdl/'
-            'esm-AxP-GDL/models/esmc_contrastive')
+ESMC_DIR = os.environ["ESMC_DIR"]
 sys.path.insert(0, ESMC_DIR)
 
 import training_SAE as T  # noqa: E402

@@ -5,7 +5,7 @@
 #SBATCH -n 1
 #SBATCH --mem=8000
 #SBATCH --partition=standard
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/08_post_sweep_%j.out
+#SBATCH --output=logs/08_post_sweep_%j.out
 #
 # Stage 8 -- the gate between the 144-cell stage-3 surrogate grid and the
 # biology chain (stages 2-7). Runs once, after the whole array has drained.
@@ -38,7 +38,7 @@
 # originals are left in place because no stage in this chain rewrites them.
 
 set -o pipefail
-SAE_DIR_SELF=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae
+SAE_DIR_SELF="${SLURM_SUBMIT_DIR:-$PWD}"
 source "${SAE_DIR_SELF}/env.sh" regression
 set -u
 

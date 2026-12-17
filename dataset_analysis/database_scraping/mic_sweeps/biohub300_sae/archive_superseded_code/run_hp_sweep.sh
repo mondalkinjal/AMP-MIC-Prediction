@@ -6,7 +6,7 @@
 #SBATCH --mem=48000
 #SBATCH --gpus=h100:1
 #SBATCH --partition=gpu
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/hp_%A_%a.out
+#SBATCH --output=logs/hp_%A_%a.out
 #
 # Stage 1a -- the SAE hyperparameter sweep, one array task per grid cell.
 #
@@ -25,7 +25,7 @@
 # completed array can simply be resubmitted.
 
 set -o pipefail
-source /scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/env.sh regression
+source "${SLURM_SUBMIT_DIR:-$PWD}/env.sh" regression
 set -u
 
 cd "$SAE_DIR"

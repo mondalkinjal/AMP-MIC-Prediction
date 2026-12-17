@@ -5,7 +5,7 @@
 #SBATCH -n 1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=120000
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/04_surrogate_%j.out
+#SBATCH --output=logs/04_surrogate_%j.out
 #
 # Stage 4/4 -- fit the interpretability surrogates per SAE feature: k-mer motif
 # models at k=3/4/5 plus a standardised Ridge on physicochemical descriptors,
@@ -27,7 +27,7 @@
 # is ~30% larger (10,415 sequences vs 7,943). CPU only.
 
 set -uo pipefail
-source /scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/env.sh regression
+source "${SLURM_SUBMIT_DIR:-$PWD}/env.sh" regression
 
 cd "$ESMC_DIR"
 mkdir -p "$INTERP_DIR"

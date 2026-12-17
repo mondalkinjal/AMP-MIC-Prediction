@@ -5,7 +5,7 @@
 #SBATCH -n 1
 #SBATCH --mem=8000
 #SBATCH --partition=standard
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/07_rankings_%j.out
+#SBATCH --output=logs/07_rankings_%j.out
 #
 # Stage 7/7 -- the only deliverable this chain exists to produce.
 #
@@ -30,7 +30,7 @@
 # Runs in seconds and is fine on a login node directly.
 
 set -o pipefail
-SAE_DIR_SELF=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae
+SAE_DIR_SELF="${SLURM_SUBMIT_DIR:-$PWD}"
 source "${SAE_DIR_SELF}/env.sh" regression
 set -u
 

@@ -4,7 +4,7 @@
 #SBATCH -t 03:00:00
 #SBATCH -n 1
 #SBATCH --mem=96000
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/06_physchem_biology_%j.out
+#SBATCH --output=logs/06_physchem_biology_%j.out
 #
 # Stage 6/6 -- the physicochemical half of stage 5.
 #
@@ -62,7 +62,7 @@
 # killed job 21019287 four seconds in. Turned on again once the env is up, so
 # the pipeline call itself still gets the check.
 set -o pipefail
-source /scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/env.sh regression
+source "${SLURM_SUBMIT_DIR:-$PWD}/env.sh" regression
 set -u
 
 export MOTIF_DIR="${SAE_DIR}/motif_biology_outputs"

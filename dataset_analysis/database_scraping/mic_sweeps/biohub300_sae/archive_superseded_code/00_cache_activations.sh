@@ -6,7 +6,7 @@
 #SBATCH --mem=32000
 #SBATCH --gpus=h100:1
 #SBATCH --partition=gpu
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/00_cache_%j.out
+#SBATCH --output=logs/00_cache_%j.out
 #
 # Stage 0/7 -- cache CLS activations from the esmc_biohub_300m RnC winner.
 #
@@ -18,7 +18,7 @@
 # licenses the whole caching approach. See cache_activations.py.
 
 set -o pipefail
-source /scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/env.sh biohub
+source "${SLURM_SUBMIT_DIR:-$PWD}/env.sh" biohub
 set -u
 
 echo "=== stage 0: cache activations  start $(date) ==="

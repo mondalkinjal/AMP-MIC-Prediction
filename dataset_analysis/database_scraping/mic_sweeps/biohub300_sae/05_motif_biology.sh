@@ -4,7 +4,7 @@
 #SBATCH -t 03:00:00
 #SBATCH -n 1
 #SBATCH --mem=96000
-#SBATCH --output=/scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/logs/05_motif_biology_%j.out
+#SBATCH --output=logs/05_motif_biology_%j.out
 #
 # Stage 5/5 -- turn stage 4's k-mer strings into biology.
 #
@@ -69,7 +69,7 @@
 # the request is left as is rather than retuned blind.) CPU only.
 
 set -uo pipefail
-source /scratch/zt1/project/energybio/user/kinjal14/AMP_Discovery/dataset_analysis/database_scraping/mic_sweeps/biohub300_sae/env.sh regression
+source "${SLURM_SUBMIT_DIR:-$PWD}/env.sh" regression
 
 export MOTIF_DIR="${SAE_DIR}/motif_biology_outputs"
 

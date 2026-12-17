@@ -4,7 +4,7 @@ Code for dataset preparation, MIC prediction, and SAE interpretation. Run each s
 
 1. **Data** (`mic_pipeline`). Install `requirements-data.txt`, then run `fetch_sources.py`, `build_dataset.py`, and `validate.py`. The historical `Ecoli_MIC_censored.csv` retains all observations and is called **Uncensored** in the paper.
 2. **MIC models** (`mic_sweeps`). In `encoder_baselines`, run `download_encoders.py`, then submit `run_baselines_v2.sh` and `run_e2e_all.sh`. In `rnc_multi`, submit `run_rnc_sweep.sh`. The selected encoder is BioHub ESM-C 300M (MLM weight 0.1, temperature 1.0, learning rate 0.0001).
-3. **SAEs and surrogates** (`mic_sweeps/biohub300_sae`). Run these commands from this directory in order.
+3. **SAEs and surrogates** (`mic_sweeps/biohub300_sae`). Run these commands from this directory in order. The surrogate jobs read the cached embeddings and trained SAE checkpoints from disk. Each job sources `env.sh`, which sets `ESMC_DIR` to the bundled [shared code](regression_gdl/esm-AxP-GDL/models/esmc_contrastive). Set `CONDA_SH` if Conda is not initialized.
 
 ```bash
 a=archive_superseded_code
